@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['event_name', 'event_date', 'location', 'description', 'status'])]
+#[Fillable(['event_name', 'event_date', 'end_date', 'location', 'description', 'status'])]
 class Event extends Model
 {
     use HasFactory;
@@ -22,7 +22,22 @@ class Event extends Model
     {
         return [
             'event_date' => 'date',
+            'end_date' => 'date',
         ];
+    }
+
+    /**
+     * Format the event start and optional end date into a single display string.
+     */
+    public function formattedDateRange(): string
+    {
+        $start = $this->event_date?->format('d M Y') ?? '-';
+
+        if (! $this->end_date || $this->end_date->isSameDay($this->event_date)) {
+            return $start;
+        }
+
+        return $start.' s/d '.$this->end_date->format('d M Y');
     }
 
     /**

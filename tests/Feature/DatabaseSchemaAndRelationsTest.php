@@ -44,6 +44,9 @@ class DatabaseSchemaAndRelationsTest extends TestCase
         foreach ($tables as $table) {
             $this->assertTrue(Schema::hasTable($table), "Tabel {$table} tidak ditemukan.");
         }
+
+        $this->assertTrue(Schema::hasColumns('events', ['event_date', 'end_date']));
+        $this->assertTrue(Schema::hasColumns('daily_wages', ['wage_amount', 'payment_status']));
     }
 
     public function test_database_seeder_creates_initial_accounts_and_menus_idempotently(): void
@@ -75,10 +78,13 @@ class DatabaseSchemaAndRelationsTest extends TestCase
         $event = Event::create([
             'event_name' => 'Festival Kuliner Bandung',
             'event_date' => '2026-12-10',
+            'end_date' => '2026-12-12',
             'location' => 'Lapangan Gasibu',
             'description' => 'Booth dimsum harian',
             'status' => 'terjadwal',
         ]);
+
+        $this->assertSame('10 Dec 2026 s/d 12 Dec 2026', $event->formattedDateRange());
 
         $assignment = EventAssignment::create([
             'event_id' => $event->id,
@@ -139,7 +145,10 @@ class DatabaseSchemaAndRelationsTest extends TestCase
             'work_date' => '2026-12-10',
             'wage_amount' => 120000.00,
             'description' => 'Upah harian event Gasibu',
+            'payment_status' => DailyWage::STATUS_UNPAID,
         ]);
+
+        $this->assertSame('Belum Dibayar', $wage->paymentStatusLabel());
 
         $this->assertTrue($owner->isOwner());
         $this->assertCount(1, $owner->recordedWages);
