@@ -13,6 +13,18 @@ class InventoryItem extends Model
     use HasFactory;
 
     /**
+     * Available inventory condition options mapped to Indonesian display labels.
+     *
+     * @var array<string, string>
+     */
+    public const CONDITIONS = [
+        'baik' => 'Baik / Layak Pakai',
+        'perlu_perbaikan' => 'Perlu Perbaikan',
+        'rusak' => 'Rusak',
+        'hilang' => 'Hilang',
+    ];
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -22,6 +34,27 @@ class InventoryItem extends Model
         return [
             'stock' => 'integer',
         ];
+    }
+
+    /**
+     * Get the Indonesian display label for the item's condition.
+     */
+    public function conditionLabel(): string
+    {
+        return self::CONDITIONS[$this->condition] ?? ucfirst(str_replace('_', ' ', $this->condition));
+    }
+
+    /**
+     * Get the semantic badge variant for the item's condition.
+     */
+    public function conditionBadgeVariant(): string
+    {
+        return match ($this->condition) {
+            'baik' => 'success',
+            'perlu_perbaikan' => 'warning',
+            'rusak', 'hilang' => 'danger',
+            default => 'neutral',
+        };
     }
 
     /**

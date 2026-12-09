@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -21,6 +22,11 @@ Route::middleware('guest')->group(function (): void {
 
 Route::middleware(['auth', 'role:owner,admin'])->group(function (): void {
     Route::resource('employees', EmployeeController::class);
+
+    Route::resource('inventory', InventoryController::class)->except(['show']);
+    Route::get('/inventory/{inventory}/stock', [InventoryController::class, 'stockForm'])->name('inventory.stock');
+    Route::post('/inventory/{inventory}/add-stock', [InventoryController::class, 'addStock'])->name('inventory.add-stock');
+    Route::post('/inventory/{inventory}/reduce-stock', [InventoryController::class, 'reduceStock'])->name('inventory.reduce-stock');
 
     Route::get('/events/create', [EventController::class, 'create'])->name('events.create');
     Route::post('/events', [EventController::class, 'store'])->name('events.store');
