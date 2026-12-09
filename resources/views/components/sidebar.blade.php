@@ -20,7 +20,7 @@
     $menuItems = match ($authUser?->role) {
         'owner' => [
             ['label' => 'Dashboard', 'icon' => 'dashboard', 'route' => 'dashboard', 'active' => request()->routeIs('dashboard')],
-            ['label' => 'Pengelolaan Event', 'icon' => 'event', 'route' => null, 'active' => false],
+            ['label' => 'Pengelolaan Event', 'icon' => 'event', 'route' => 'events.index', 'active' => request()->routeIs('events.*')],
             ['label' => 'Pengelolaan Penjualan', 'icon' => 'point_of_sale', 'route' => null, 'active' => false],
             ['label' => 'Pengelolaan Inventory', 'icon' => 'inventory_2', 'route' => null, 'active' => false],
             ['label' => 'Peminjaman & Pengembalian', 'icon' => 'swap_horiz', 'route' => null, 'active' => false],
@@ -29,7 +29,7 @@
         ],
         'admin' => [
             ['label' => 'Dashboard', 'icon' => 'dashboard', 'route' => 'dashboard', 'active' => request()->routeIs('dashboard')],
-            ['label' => 'Pengelolaan Event', 'icon' => 'event', 'route' => null, 'active' => false],
+            ['label' => 'Pengelolaan Event', 'icon' => 'event', 'route' => 'events.index', 'active' => request()->routeIs('events.*')],
             ['label' => 'Pengelolaan Penjualan', 'icon' => 'point_of_sale', 'route' => null, 'active' => false],
             ['label' => 'Pengelolaan Inventory', 'icon' => 'inventory_2', 'route' => null, 'active' => false],
             ['label' => 'Peminjaman & Pengembalian', 'icon' => 'swap_horiz', 'route' => null, 'active' => false],
@@ -39,7 +39,7 @@
         ],
         default => [
             ['label' => 'Dashboard', 'icon' => 'dashboard', 'route' => 'dashboard', 'active' => request()->routeIs('dashboard')],
-            ['label' => 'Event Saya', 'icon' => 'event', 'route' => null, 'active' => false],
+            ['label' => 'Event Saya', 'icon' => 'event', 'route' => 'events.index', 'active' => request()->routeIs('events.*')],
             ['label' => 'Penjualan', 'icon' => 'point_of_sale', 'route' => null, 'active' => false],
             ['label' => 'Peminjaman & Pengembalian', 'icon' => 'swap_horiz', 'route' => null, 'active' => false],
             ['label' => 'Informasi Upah', 'icon' => 'payments', 'route' => null, 'active' => false],
