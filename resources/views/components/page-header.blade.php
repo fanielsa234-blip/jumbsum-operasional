@@ -1,11 +1,19 @@
 @props([
     'title',
     'subtitle' => null,
+    'eyebrow' => null,
+    'eyebrowIcon' => 'bolt',
 ])
 
 <div {{ $attributes->merge(['class' => 'js-page-header']) }}>
     <div>
-        <h2 class="js-page-header-title">{{ $title }}</h2>
+        @if ($eyebrow)
+            <p class="js-eyebrow">
+                <span class="material-symbols-outlined js-icon-16">{{ $eyebrowIcon }}</span>
+                <span>{{ $eyebrow }}</span>
+            </p>
+        @endif
+        <h1 class="js-page-header-title">{{ $title }}</h1>
         @if ($subtitle)
             <p class="js-page-header-subtitle">{{ $subtitle }}</p>
         @endif

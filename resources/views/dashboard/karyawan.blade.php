@@ -5,28 +5,31 @@
 
 @section('content')
     <x-page-header
+        eyebrow="Operasional Lapangan"
+        eyebrow-icon="storefront"
         title="Selamat Datang, Karyawan"
         subtitle="Jalankan aktivitas operasional stand penjualan dan logistik pada event Anda."
     >
         <x-slot:actions>
-            <x-badge variant="primary">
+            <x-badge variant="primary" icon="badge">
                 User: {{ $user->name }} | Status: {{ $employee ? ucfirst($employee->status) : 'Belum Terhubung' }}
             </x-badge>
         </x-slot:actions>
     </x-page-header>
 
     {{-- Kartu Event yang Ditugaskan --}}
-    <div class="js-card js-stack">
-        <div class="js-row-between">
-            <h3 class="js-section-title js-section-title-upper">
-                Kartu Event yang Ditugaskan
-            </h3>
+    <x-section-card
+        title="Kartu Event yang Ditugaskan"
+        subtitle="Informasi jadwal dan lokasi penugasan event Anda"
+        icon="event_available"
+    >
+        <x-slot:headerRight>
             @if ($primaryEvent)
                 <x-badge variant="primary">Status: {{ strtoupper($primaryEvent->status) }}</x-badge>
             @else
                 <x-badge variant="neutral">Belum Ada Penugasan</x-badge>
             @endif
-        </div>
+        </x-slot:headerRight>
 
         @if ($primaryEvent)
             <div class="js-grid js-grid-4 js-grid-center">
@@ -48,9 +51,10 @@
                 <div>
                     <x-button
                         variant="primary"
+                        icon="arrow_forward"
                         onclick="document.getElementById('karyawan-event-detail').classList.toggle('js-hidden')"
                     >
-                        Lihat Detail Event &rarr;
+                        Lihat Detail Event
                     </x-button>
                 </div>
             </div>
@@ -78,13 +82,14 @@
             </div>
         @else
             <x-empty-state
+                icon="event_busy"
                 title="Belum Ada Penugasan Event"
                 :description="! $employee
                     ? 'Akun Anda belum terhubung ke profil data karyawan. Silakan hubungi Admin untuk penautan akun.'
                     : 'Anda belum mendapatkan penugasan event saat ini. Apabila belum mendapatkan penugasan event, jadwal dan lokasi akan muncul di sini setelah ditugaskan oleh Owner/Admin.'"
             />
         @endif
-    </div>
+    </x-section-card>
 
     {{-- 2 Kartu Ringkasan: Penjualan Hari Ini & Total Upah --}}
     <div class="js-grid js-grid-2">
@@ -92,19 +97,25 @@
             label="Penjualan Hari Ini"
             :value="'Rp '.number_format($todaySalesRevenue, 0, ',', '.')"
             :hint="$todayPortionsSold.' Porsi Dimsum Tercatat'"
+            icon="point_of_sale"
+            highlight
         />
 
         <x-stat-card
             label="Total Upah"
             :value="'Rp '.number_format($totalWage, 0, ',', '.')"
             hint="Akumulasi catatan upah saya"
+            icon="payments"
         />
     </div>
 
     {{-- Ringkasan Aktivitas Operasional --}}
-    <div class="js-card js-stack">
-        <h3 class="js-section-title">Ringkasan Aktivitas Operasional</h3>
-
+    <x-section-card
+        title="Ringkasan Aktivitas Operasional"
+        subtitle="Pantauan tugas harian Anda"
+        icon="task_alt"
+        icon-variant="secondary"
+    >
         <div class="js-grid js-grid-3">
             <div class="js-subcard">
                 <p class="js-stat-label">Status Peminjaman Barang:</p>
@@ -142,14 +153,22 @@
                 </p>
             </div>
         </div>
-    </div>
+    </x-section-card>
 
     {{-- Riwayat Upah Pribadi --}}
     @if ($recentWages->isNotEmpty())
         <div class="js-card js-card-flush">
             <div class="js-card-header">
-                <h3 class="js-section-title">Riwayat Upah Pribadi</h3>
-                <span class="js-field-help">5 terbaru</span>
+                <div class="js-section-header-left">
+                    <span class="js-icon-box">
+                        <span class="material-symbols-outlined js-icon-18">receipt_long</span>
+                    </span>
+                    <div>
+                        <h3 class="js-section-title">Riwayat Upah Pribadi</h3>
+                        <p class="js-section-subtitle">5 catatan upah terbaru</p>
+                    </div>
+                </div>
+                <x-badge variant="neutral">5 terbaru</x-badge>
             </div>
             <x-table>
                 <x-slot:head>

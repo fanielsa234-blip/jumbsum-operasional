@@ -4,6 +4,7 @@
     'type' => 'button',
     'href' => null,
     'block' => false,
+    'icon' => null,
 ])
 
 @php
@@ -22,10 +23,16 @@
 
 @if ($href)
     <a href="{{ $href }}" {{ $attributes->merge(['class' => $classes]) }}>
-        {{ $slot }}
+        @if ($icon)
+            <span class="material-symbols-outlined js-icon-18">{{ $icon }}</span>
+        @endif
+        <span>{{ $slot }}</span>
     </a>
 @else
     <button type="{{ $type }}" {{ $attributes->merge(['class' => $classes]) }}>
-        {{ $slot }}
+        @if ($icon)
+            <span class="material-symbols-outlined js-icon-18">{{ $icon }}</span>
+        @endif
+        <span>{{ $slot }}</span>
     </button>
 @endif

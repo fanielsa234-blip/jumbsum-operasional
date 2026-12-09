@@ -5,11 +5,13 @@
 
 @section('content')
     <x-page-header
+        eyebrow="Ringkasan Usaha"
+        eyebrow-icon="monitoring"
         title="Selamat Datang, Owner"
         subtitle="Pantau seluruh performa operasional bisnis JumbSum secara menyeluruh."
     >
         <x-slot:actions>
-            <x-badge variant="primary">Status: Aktif | Mode: Monitoring Operasional</x-badge>
+            <x-badge variant="primary" icon="verified_user">Status: Aktif | Mode: Monitoring Operasional</x-badge>
         </x-slot:actions>
     </x-page-header>
 
@@ -19,18 +21,22 @@
             label="Total Omzet"
             :value="'Rp '.number_format($totalRevenue, 0, ',', '.')"
             hint="Akumulasi seluruh event"
+            icon="payments"
+            highlight
         />
 
         <x-stat-card
             label="Dimsum Terjual"
             :value="number_format($totalItemsSold, 0, ',', '.').' Porsi'"
             hint="Total produk terjual"
+            icon="lunch_dining"
         />
 
         <x-stat-card
             label="Jumlah Event"
             :value="$totalEvents.' Event'"
             :hint="$completedEventsCount.' Selesai / '.$ongoingEventsCount.' Berlangsung'"
+            icon="event"
         />
 
         <x-stat-card
@@ -38,16 +44,17 @@
             :value="number_format($totalInventoryStock, 0, ',', '.').' Unit'"
             :hint="$lowStockCount > 0 ? $lowStockCount.' barang stok menipis' : 'Stok operasional aman'"
             :hint-variant="$lowStockCount > 0 ? 'warning' : 'muted'"
+            icon="inventory_2"
         />
     </div>
 
     {{-- Grafik Penjualan --}}
-    <div class="js-card js-stack">
-        <div class="js-row-between">
-            <div>
-                <h3 class="js-section-title">Grafik Penjualan</h3>
-                <p class="js-section-subtitle">Tren pendapatan dan volume penjualan harian</p>
-            </div>
+    <x-section-card
+        title="Grafik Penjualan"
+        subtitle="Tren pendapatan dan volume penjualan harian"
+        icon="bar_chart"
+    >
+        <x-slot:headerRight>
             <form method="GET" action="{{ route('dashboard') }}" class="js-form-inline">
                 <label for="owner-period" class="js-label">Periode:</label>
                 <select
@@ -61,7 +68,7 @@
                     <option value="month" @selected($period === 'month')>Bulan Berjalan</option>
                 </select>
             </form>
-        </div>
+        </x-slot:headerRight>
 
         <div class="js-chart-box">
             @if (! $salesChart['has_data'])
@@ -92,36 +99,38 @@
                 @endforeach
             </div>
         </div>
-    </div>
+    </x-section-card>
 
     {{-- 2 Kolom Bawah: Informasi Event & Ringkasan Operasional --}}
     <div class="js-grid js-grid-2">
-        <div class="js-card js-stack">
-            <div class="js-row-between">
-                <h3 class="js-section-title">Informasi Event</h3>
-                <span class="js-field-help">Terbaru</span>
-            </div>
-
-            <div class="js-stack">
-                @forelse ($recentEvents as $event)
-                    <div class="js-event-item">
-                        <div class="js-min-w-0">
-                            <p class="js-font-bold js-m-0">{{ $event->event_name }}</p>
-                            <p class="js-field-help js-mt-1">
-                                Tgl: {{ $event->formattedDateRange() }} | Lokasi: {{ $event->location }}
-                            </p>
-                        </div>
-                        <x-badge variant="neutral">{{ ucfirst($event->status) }}</x-badge>
+        <x-section-card
+            title="Informasi Event"
+            subtitle="Jadwal event terbaru"
+            icon="calendar_month"
+            icon-variant="secondary"
+            pill="Terbaru"
+        >
+            @forelse ($recentEvents as $event)
+                <div class="js-event-item">
+                    <div class="js-min-w-0">
+                        <p class="js-font-bold js-m-0">{{ $event->event_name }}</p>
+                        <p class="js-field-help js-mt-1">
+                            Tgl: {{ $event->formattedDateRange() }} | Lokasi: {{ $event->location }}
+                        </p>
                     </div>
-                @empty
-                    <x-empty-state title="Belum ada data event yang terdaftar." />
-                @endforelse
-            </div>
-        </div>
+                    <x-badge variant="neutral">{{ ucfirst($event->status) }}</x-badge>
+                </div>
+            @empty
+                <x-empty-state icon="event_busy" title="Belum ada data event yang terdaftar." />
+            @endforelse
+        </x-section-card>
 
-        <div class="js-card js-stack">
-            <h3 class="js-section-title">Ringkasan Operasional</h3>
-
+        <x-section-card
+            title="Ringkasan Operasional"
+            subtitle="Rekap status inventaris, karyawan, dan upah"
+            icon="summarize"
+            icon-variant="neutral"
+        >
             <div class="js-divider-list">
                 <div class="js-divider-row">
                     <span class="js-text-muted">Status Peminjaman Aktif:</span>
@@ -154,6 +163,6 @@
                     </span>
                 </div>
             </div>
-        </div>
+        </x-section-card>
     </div>
 @endsection

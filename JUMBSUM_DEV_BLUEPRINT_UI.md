@@ -210,63 +210,109 @@ Jika kamu (AI Agent) membantu user mengerjakan proyek ini:
 
 ---
 
-## 9. Panduan UI (Sesuai Wireframe Figma, Tema Oranye-Putih)
+## 9. Panduan UI (Sesuai SRS & Estetika Desain Stitch JumbSum)
 
-### 9.1 Sumber Desain
-- **Wireframe:** https://www.figma.com/design/45OplTjzOqggwYNNntBvzg/UI-Aplikasi-JumbSum?node-id=258-699&m=dev
-- **Cara membaca:** gunakan Figma MCP (ambil design context + screenshot per frame). Jika MCP tidak tersedia, gunakan gambar ekspor di `docs/wireframe/`.
-- **Jika frame tidak bisa dibaca atau belum ada:** BERHENTI dan minta screenshot ke user. Jangan menebak atau mengarang layout.
+### 9.1 Sumber Desain & Prinsip Sinkronisasi
+- **Referensi Tata Letak:** SRS Bab 3.1 (sidebar kiri + area konten kanan) dan wireframe Figma (`UI-Aplikasi-JumbSum`).
+- **Referensi Estetika Visual (Warna, Tipografi, Ikon, Kedalaman Surface):** Mengikuti desain **Stitch JumbSum (`stitch_remix_of_jumbsum_operational_management_system`)** agar tampilan hangat, modern, dan tidak flat/polos.
+- **Urutan Prioritas Jika Ada Perbedaan:**
+  1. **Data, field form, validasi, hak akses (RBAC), dan menu (termasuk tombol Keluar):** Wajib 100% mengikuti **SRS & Blueprint Bagian 1–8** (jangan menambahkan field fiktif seperti NIK auto-generate, PIN kasir 4-digit, kontak darurat, atau jabatan/shift yang tidak ada di database SRS).
+  2. **Estetika visual (warna, font, ikon, shadow, radius, card hierarchy):** Wajib mengikuti **Bagian 9.2–9.5**.
 
-### 9.2 Urutan Prioritas Jika Ada Perbedaan
-1. **Data, validasi, hak akses, logika bisnis:** ikuti Bagian 1–8.
-2. **Tata letak, posisi komponen, urutan field/kolom, alur halaman:** ikuti wireframe.
-3. **Warna:** ikuti palet di 9.3, walaupun wireframe memakai warna lain.
-4. Jika wireframe memuat field/menu/tombol yang tidak ada di blueprint (atau sebaliknya), laporkan ke user dan tunggu keputusan.
+### 9.2 Tipografi & Ikonografi
+- **Google Fonts (wajib dimuat di `layouts/app.blade.php` dan `login.blade.php`):**
+  - **Heading, Subheading, & Label (`font-display`):** `Plus Jakarta Sans` (weight `600, 700`).
+  - **Body, Input, Tabel, & Angka (`font-sans`):** `Inter` (weight `400, 500, 600`).
+- **Skala Teks:**
+  - Judul Halaman (H1): `28px` / `line-height: 36px` / `font-weight: 700` / `letter-spacing: -0.02em`
+  - Eyebrow Label (di atas H1): `11px` / `font-weight: 700` / `uppercase` / `letter-spacing: 0.06em` warna `--primary-container` (`#f28c28`)
+  - Judul Section Card: `16px` / `line-height: 24px` / `font-weight: 600`
+  - Label Form & Navigasi: `12px`–`14px` / `font-weight: 600`
+  - Body & Helper Text: `14px` (isi) / `12px` (keterangan kecil) / `font-weight: 400`
+- **Ikonografi:** Gunakan **Material Symbols Outlined** pada setiap menu sidebar (`20px`), header section card (`18px`), kotak ikon KPI card (`20px`), input leading icon (`18px`), dan tombol aksi utama (`18px`).
 
-### 9.3 Palet Warna (CSS Variables)
+### 9.3 Palet Warna & Surface Hierarchy (CSS Variables)
+Gunakan token warna hangat berikut di `public/css/jumbsum.css` (jangan pakai abu-abu dingin `#f8fafc` atau border kaku yang membuat tampilan terasa flat):
+
 ```css
 :root {
-  --primary: #ffbd99ff;        /* aksen, ikon, garis aktif */
-  --primary-strong: #fd8556ff; /* tombol utama & link (teks putih terbaca) */
-  --primary-hover: #9A3412;
-  --primary-soft: #FFEDD5;   /* menu aktif, badge */
-  --bg: #FFF7ED;             /* latar halaman */
-  --surface: #FFFFFF;        /* kartu, tabel, form, sidebar */
-  --border: #FED7AA;
-  --text: #1F2937;
-  --text-muted: #6B7280;
-  --success: #15803D;
-  --warning: #A16207;
-  --danger: #B91C1C;
+  /* Latar & Permukaan Bertingkat (Warm Tonal Surfaces) */
+  --bg: #fbf9f8;                    /* latar utama halaman (warm off-white) */
+  --surface: #ffffff;               /* kartu, sidebar, tabel, modal */
+  --surface-low: #f6f3f2;           /* latar input, header tabel, toolbar filter, kartu profil bawah */
+  --surface-container: #f0eded;     /* pill netral, tombol reset, badge sekunder */
+  --surface-high: #eae8e7;          /* garis pemisah section card halus */
+
+  /* Aksen Utama JumbSum (Warm Orange & Amber Brown) */
+  --primary: #914d00;               /* teks aksen amber-cokelat, angka KPI sorotan */
+  --primary-container: #f28c28;     /* tombol utama, menu sidebar aktif, logo badge, fokus ring */
+  --primary-hover: #fb8627;         /* hover tombol utama */
+  --primary-soft: #ffdbc7;          /* latar icon box section, pill info hangat */
+  --secondary-fixed: #ffddbb;       /* badge highlight lembut */
+  --on-primary: #ffffff;            /* teks di atas --primary-container */
+
+  /* Teks & Garis */
+  --text: #1b1c1c;                  /* teks utama (warm charcoal) */
+  --text-muted: #554336;            /* subjudul, deskripsi, label kolom tabel */
+  --outline: #887364;               /* placeholder & ikon sekunder */
+  --border: #dbc2b0;                /* border aksen hangat bila diperlukan */
+
+  /* Status Semantik */
+  --success: #065f46;
+  --success-bg: #d1fae5;
+  --warning: #92400e;
+  --warning-bg: #fef3c7;
+  --danger: #ba1a1a;
+  --danger-bg: #ffdad6;
+
+  /* Shadow Hangat */
+  --shadow-sidebar: 0 1px 8px rgba(0, 0, 0, 0.04);
+  --shadow-topbar: 0 1px 8px rgba(0, 0, 0, 0.03);
+  --shadow-card: 0 1px 3px rgba(242, 140, 40, 0.06), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-primary: 0 2px 8px rgba(242, 140, 40, 0.25);
 }
 ```
-- Warna dominan putih; oranye untuk aksi utama dan penanda aktif.
-- Hijau, kuning, merah hanya untuk status dan notifikasi.
 
-### 9.4 Aturan Teknis
-- Blade + satu file `public/css/jumbsum.css` berisi variabel di atas. Jika project sudah memakai Tailwind, petakan variabel ini ke konfigurasi tema.
-- Dilarang menulis kode warna langsung di view.
-- Komponen Blade reusable di `resources/views/components/`: `sidebar`, `page-header`, `stat-card`, `button`, `input`, `select`, `table`, `badge`, `alert`, `confirm-modal`, `empty-state`.
-- Font, ukuran, jarak, radius, dan ikon mengikuti wireframe. Jika wireframe tidak menentukan, pakai satu skala yang konsisten di semua halaman.
+### 9.4 Aturan Teknis & Struktur Tampilan
+- Gunakan Blade + `public/css/jumbsum.css` berisi variabel di atas (jika memakai Tailwind, petakan warna/font di atas ke tema Tailwind dan tetap hindari menulis kode warna acak di view).
+- Komponen Blade reusable di `resources/views/components/`:
+  `sidebar`, `topbar`, `page-header`, `stat-card`, `section-card`, `button`, `input`, `select`, `table`, `badge`, `alert`, `confirm-modal`, `empty-state`.
+- **Kedalaman (Anti-Flat Rules):**
+  - Hindari menumpuk border tebal di kartu putih; gunakan `background: var(--surface)`, `border-radius: 12px` (`0.75rem`), dan `box-shadow: var(--shadow-card)`.
+  - Gunakan perbedaan tone antara latar halaman (`--bg`), kartu putih (`--surface`), dan kotak input/header tabel (`--surface-low`) agar hirarki visual langsung terlihat tanpa garis kasar.
 
-### 9.5 Perilaku Komponen
-- **Sidebar:** kiri, menu sesuai `role` (Bagian 3), menu aktif berlatar `--primary-soft`, tombol **Keluar** di bawah.
-- **Tombol:** utama (`Tambah`, `Simpan`, `Login`) oranye solid; sekunder (`Batal`, `Kembali`) putih bergaris; `Edit` bergaris oranye; `Hapus` merah.
-- **Form:** label di atas input, pesan error Bahasa Indonesia di bawah field, nilai lama tetap terisi (`old()`), kecuali password.
-- **Tabel:** ada tampilan data kosong, pagination, dan format `Rp 15.000` serta tanggal Indonesia.
-- **Hapus:** selalu minta konfirmasi lewat modal.
-- **Notifikasi:** tampil setelah simpan, ubah, dan hapus.
+### 9.5 Perilaku & Gaya Komponen (Sesuai Estetika Stitch + Aturan SRS)
+- **Sidebar Kiri (lebar `256px` / `w-64`, latar `--surface`, `--shadow-sidebar`):**
+  - **Brand Header:** Kotak oranye `36px × 36px` (`--primary-container`, `rounded-lg`, `--shadow-primary`) berisi ikon `bakery_dining` putih + judul `JumbSum` & subjudul `OPS MANAGEMENT`.
+  - **Menu Navigasi:** Item aktif menggunakan **solid oranye `--primary-container`** (`#f28c28`), teks & ikon putih (`--on-primary`), `rounded-lg`, dan `--shadow-primary`. Item tidak aktif berwarna `--text-muted` dan berubah latar `--surface-low` saat hover. Menu hanya tampil sesuai `role` (Bagian 3); fitur yang belum jadi di sprint berjalan diberi pill `Segera`.
+  - **Bagian Bawah Sidebar:** Kartu profil mini berlatar `--surface-low` (`rounded-xl`) menampilkan avatar inisial/ikon, nama user, & role, lalu tombol **Keluar (Logout)** yang jelas tepat di bawahnya (wajib ada sesuai SRS 3.1).
+- **Top Header Bar (tinggi `64px`, `backdrop-filter: blur(12px)`, `--shadow-topbar`):**
+  - Kiri: Judul konteks halaman / breadcrumb (atau quick search di halaman daftar).
+  - Kanan: Nama pengguna, label role, dan avatar lingkaran `--primary`.
+- **Page Header:**
+  - Kiri: Eyebrow kecil dengan ikon (`16px`) + teks uppercase oranye, judul `H1`, dan 1 baris deskripsi singkat.
+  - Kanan: Tombol aksi (`Batal`/`Kembali` sekunder di kiri, tombol utama oranye solid seperti `+ Tambah ...` atau `Simpan` di kanan).
+- **KPI Stat Card (Dashboard & Halaman Master):**
+  - Kartu putih `rounded-xl` (`--shadow-card`): di kiri label uppercase kecil + angka besar (`28px` bold); di kanan kotak ikon `40px × 40px` (`rounded-lg`, latar `--surface-low` atau `--primary-soft`) berisi ikon Material Symbols.
+- **Form Section Card (seperti Tambah/Edit Data):**
+  - Setiap kelompok form dibungkus kartu putih (`rounded-xl`, padding `24px`, `--shadow-card`) dengan header kartu berisi kotak ikon berwarna lembut (`--primary-soft` / `--secondary-fixed`), judul section, dan pill keterangan (`Wajib Diisi` / `Opsional`) di kanan, dipisah garis tipis `--surface-high`.
+  - Input/Select/Textarea berlatar `--surface-low` (`rounded-lg`, tanpa border kasar); saat fokus berubah menjadi `--surface` dengan ring `2px solid var(--primary-container)`.
+  - Pesan error validasi Bahasa Indonesia tampil rapi di bawah field terkait dengan warna `--danger`; nilai lama tetap terisi (`old()`), kecuali password.
+- **Tabel & Badge:**
+  - Header tabel berlatar `--surface-low` dengan teks uppercase `12px` bold `--text-muted`.
+  - Baris tabel memiliki hover `--surface-low` ringan, avatar inisial lingkaran untuk nama karyawan/user, pill status berwarna semantik (`--success-bg`/`--success` untuk Aktif, `--warning-bg`/`--warning` untuk nonaktif/peringatan, `--danger-bg`/`--danger` untuk hapus/hilang/rusak).
+  - Tersedia empty-state yang rapi, pagination, format rupiah (`Rp 15.000`), dan format tanggal Indonesia.
+  - Aksi `Hapus` selalu melalui modal konfirmasi (`confirm-modal`).
 
 ### 9.6 Responsif
-- Desktop (≥1024px): sidebar tetap terbuka.
-- Di bawah 1024px: sidebar menjadi drawer dengan tombol menu.
-- Ponsel (360px): kartu satu kolom, tabel bisa digeser horizontal, tombol minimal tinggi 44px. Utamakan halaman Karyawan.
-- Jika wireframe punya versi mobile, ikuti versi tersebut.
+- Desktop (`>= 1024px`): sidebar tetap terbuka di kiri (`256px`).
+- Tablet & Ponsel (`< 1024px`): sidebar berubah menjadi drawer dengan tombol menu di topbar.
+- Ponsel (`360px`): grid KPI dan form menjadi 1 kolom, tabel bisa digeser horizontal (`overflow-x: auto`), tombol minimal tinggi `44px` agar nyaman disentuh (utamakan halaman Karyawan).
 
 ### 9.7 Checklist UI per Halaman (wajib sebelum lanjut fitur)
-- [ ] Sudah dibandingkan berdampingan dengan frame wireframe
-- [ ] Warna hanya dari variabel palet
-- [ ] Menu dan tombol sesuai role
-- [ ] Ada keadaan kosong, error, dan sukses
-- [ ] Rapi di lebar 360px dan 1366px
-- [ ] Seluruh teks Bahasa Indonesia
+- [ ] Estetika (font Plus Jakarta Sans + Inter, Material Symbols, tone hangat `#fbf9f8`/`#f28c28`, shadow halus) sudah diterapkan
+- [ ] Field, menu, role, dan tombol 100% mengikuti SRS (tidak ada field fiktif di luar database SRS, tombol Keluar tersedia)
+- [ ] Warna hanya dari variabel CSS di `jumbsum.css`
+- [ ] Ada keadaan kosong (`empty-state`), validasi error, notifikasi sukses, dan modal konfirmasi hapus
+- [ ] Rapi di lebar `360px`, `768px`, dan `1366px`
+- [ ] Seluruh teks dan pesan error Bahasa Indonesia

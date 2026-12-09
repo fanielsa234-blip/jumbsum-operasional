@@ -5,63 +5,77 @@
 @php
     $authUser = $user ?? auth()->user();
     $roleUpper = $authUser ? strtoupper($authUser->role) : 'GUEST';
+    $roleDescriptions = [
+        'owner' => 'Owner Bisnis',
+        'admin' => 'Admin Operasional',
+        'karyawan' => 'Karyawan Operasional',
+    ];
+
+    $initials = 'JS';
+    if ($authUser && trim($authUser->name) !== '') {
+        $parts = preg_split('/\s+/', trim($authUser->name)) ?: [];
+        $initials = strtoupper(collect($parts)->take(2)->map(fn (string $part): string => mb_substr($part, 0, 1))->implode(''));
+    }
 
     $menuItems = match ($authUser?->role) {
         'owner' => [
-            ['label' => 'Dashboard', 'route' => 'dashboard', 'active' => request()->routeIs('dashboard')],
-            ['label' => 'Pengelolaan Event', 'route' => null, 'active' => false],
-            ['label' => 'Pengelolaan Penjualan', 'route' => null, 'active' => false],
-            ['label' => 'Pengelolaan Inventory', 'route' => null, 'active' => false],
-            ['label' => 'Peminjaman & Pengembalian', 'route' => null, 'active' => false],
-            ['label' => 'Pengelolaan Karyawan', 'route' => null, 'active' => false],
-            ['label' => 'Informasi Upah', 'route' => null, 'active' => false],
+            ['label' => 'Dashboard', 'icon' => 'dashboard', 'route' => 'dashboard', 'active' => request()->routeIs('dashboard')],
+            ['label' => 'Pengelolaan Event', 'icon' => 'event', 'route' => null, 'active' => false],
+            ['label' => 'Pengelolaan Penjualan', 'icon' => 'point_of_sale', 'route' => null, 'active' => false],
+            ['label' => 'Pengelolaan Inventory', 'icon' => 'inventory_2', 'route' => null, 'active' => false],
+            ['label' => 'Peminjaman & Pengembalian', 'icon' => 'swap_horiz', 'route' => null, 'active' => false],
+            ['label' => 'Pengelolaan Karyawan', 'icon' => 'groups', 'route' => 'employees.index', 'active' => request()->routeIs('employees.*')],
+            ['label' => 'Informasi Upah', 'icon' => 'payments', 'route' => null, 'active' => false],
         ],
         'admin' => [
-            ['label' => 'Dashboard', 'route' => 'dashboard', 'active' => request()->routeIs('dashboard')],
-            ['label' => 'Pengelolaan Event', 'route' => null, 'active' => false],
-            ['label' => 'Pengelolaan Penjualan', 'route' => null, 'active' => false],
-            ['label' => 'Pengelolaan Inventory', 'route' => null, 'active' => false],
-            ['label' => 'Peminjaman & Pengembalian', 'route' => null, 'active' => false],
-            ['label' => 'Pengelolaan Karyawan', 'route' => null, 'active' => false],
-            ['label' => 'Informasi Upah', 'route' => null, 'active' => false],
-            ['label' => 'Pengelolaan Akun & Hak Akses', 'route' => null, 'active' => false],
+            ['label' => 'Dashboard', 'icon' => 'dashboard', 'route' => 'dashboard', 'active' => request()->routeIs('dashboard')],
+            ['label' => 'Pengelolaan Event', 'icon' => 'event', 'route' => null, 'active' => false],
+            ['label' => 'Pengelolaan Penjualan', 'icon' => 'point_of_sale', 'route' => null, 'active' => false],
+            ['label' => 'Pengelolaan Inventory', 'icon' => 'inventory_2', 'route' => null, 'active' => false],
+            ['label' => 'Peminjaman & Pengembalian', 'icon' => 'swap_horiz', 'route' => null, 'active' => false],
+            ['label' => 'Pengelolaan Karyawan', 'icon' => 'groups', 'route' => 'employees.index', 'active' => request()->routeIs('employees.*')],
+            ['label' => 'Informasi Upah', 'icon' => 'payments', 'route' => null, 'active' => false],
+            ['label' => 'Pengelolaan Akun & Hak Akses', 'icon' => 'manage_accounts', 'route' => null, 'active' => false],
         ],
         default => [
-            ['label' => 'Dashboard', 'route' => 'dashboard', 'active' => request()->routeIs('dashboard')],
-            ['label' => 'Event Saya', 'route' => null, 'active' => false],
-            ['label' => 'Penjualan', 'route' => null, 'active' => false],
-            ['label' => 'Peminjaman & Pengembalian', 'route' => null, 'active' => false],
-            ['label' => 'Informasi Upah', 'route' => null, 'active' => false],
+            ['label' => 'Dashboard', 'icon' => 'dashboard', 'route' => 'dashboard', 'active' => request()->routeIs('dashboard')],
+            ['label' => 'Event Saya', 'icon' => 'event', 'route' => null, 'active' => false],
+            ['label' => 'Penjualan', 'icon' => 'point_of_sale', 'route' => null, 'active' => false],
+            ['label' => 'Peminjaman & Pengembalian', 'icon' => 'swap_horiz', 'route' => null, 'active' => false],
+            ['label' => 'Informasi Upah', 'icon' => 'payments', 'route' => null, 'active' => false],
         ],
     };
 @endphp
 
 <aside id="app-sidebar" class="js-sidebar">
-    <div class="js-sidebar-top">
-        <div class="js-sidebar-brand-box">
-            <button
-                type="button"
-                id="mobile-menu-close"
-                aria-label="Tutup menu navigasi"
-                class="js-sidebar-close"
-            >
-                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-            <a href="{{ route('dashboard') }}">
-                <p class="js-sidebar-brand-name">JumbSum</p>
-                <p class="js-sidebar-brand-sub">SIM Operasional Bisnis</p>
-            </a>
-        </div>
+    {{-- Brand Header --}}
+    <div class="js-sidebar-brand">
+        <a href="{{ route('dashboard') }}" class="js-brand-link">
+            <span class="js-brand-box">
+                <span class="material-symbols-outlined js-icon-20">bakery_dining</span>
+            </span>
+            <div>
+                <p class="js-brand-name">JumbSum</p>
+                <p class="js-brand-sub">OPS MANAGEMENT</p>
+            </div>
+        </a>
 
-        <div class="js-role-box">
-            <span class="js-role-label">ROLE:</span>
-            <span class="js-role-value">{{ $roleUpper }}</span>
-        </div>
+        <button
+            type="button"
+            id="mobile-menu-close"
+            aria-label="Tutup menu navigasi"
+            class="js-sidebar-close"
+        >
+            <span class="material-symbols-outlined js-icon-18">close</span>
+        </button>
     </div>
 
-    <p class="js-nav-section-title">Daftar Menu</p>
+    <div class="js-sidebar-role-pill">
+        <span class="js-role-label">ROLE</span>
+        <span class="js-role-value">{{ $roleUpper }}</span>
+    </div>
+
+    <p class="js-nav-section-title">Menu Utama</p>
 
     <nav class="js-nav">
         @foreach ($menuItems as $item)
@@ -70,32 +84,48 @@
                     href="{{ route($item['route']) }}"
                     class="js-nav-link {{ $item['active'] ? 'is-active' : '' }}"
                 >
-                    <span>{{ $item['label'] }}</span>
+                    <span class="js-nav-link-main">
+                        <span class="material-symbols-outlined js-icon-20">{{ $item['icon'] }}</span>
+                        <span>{{ $item['label'] }}</span>
+                    </span>
                 </a>
             @else
                 <span
                     title="Modul akan tersedia pada sprint berikutnya"
                     class="js-nav-link is-disabled"
                 >
-                    <span>{{ $item['label'] }}</span>
+                    <span class="js-nav-link-main">
+                        <span class="material-symbols-outlined js-icon-20">{{ $item['icon'] }}</span>
+                        <span>{{ $item['label'] }}</span>
+                    </span>
                     <span class="js-nav-soon">Segera</span>
                 </span>
             @endif
         @endforeach
     </nav>
 
+    {{-- Footer: Profil Mini & Tombol Keluar --}}
     <div class="js-sidebar-footer">
-        <a
-            href="{{ route('profile.edit') }}"
-            class="js-nav-link {{ request()->routeIs('profile.*') ? 'is-active' : '' }}"
-        >
-            <span>Profil Saya</span>
-        </a>
+        @if ($authUser)
+            <a
+                href="{{ route('profile.edit') }}"
+                class="js-sidebar-profile-card {{ request()->routeIs('profile.*') ? 'is-active' : '' }}"
+                title="Kelola profil saya"
+            >
+                <span class="js-avatar js-avatar-sm">{{ $initials }}</span>
+                <div class="js-sidebar-profile-meta">
+                    <p class="js-sidebar-profile-name">{{ $authUser->name }}</p>
+                    <p class="js-sidebar-profile-role">{{ $roleDescriptions[$authUser->role] ?? ucfirst($authUser->role) }}</p>
+                </div>
+                <span class="material-symbols-outlined js-icon-18 js-text-muted">chevron_right</span>
+            </a>
+        @endif
 
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="js-btn js-btn-secondary js-btn-block">
-                Keluar
+                <span class="material-symbols-outlined js-icon-18">logout</span>
+                <span>Keluar</span>
             </button>
         </form>
     </div>

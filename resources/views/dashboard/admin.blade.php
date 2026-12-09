@@ -5,11 +5,13 @@
 
 @section('content')
     <x-page-header
+        eyebrow="Administrator Sistem"
+        eyebrow-icon="admin_panel_settings"
         title="Selamat Datang, Admin"
         subtitle="Akses penuh operasional bisnis, penugasan karyawan, dan pengelolaan akun pengguna."
     >
         <x-slot:actions>
-            <x-badge variant="primary">Hak Akses: Administrator Sistem</x-badge>
+            <x-badge variant="primary" icon="shield_person">Hak Akses: Administrator Sistem</x-badge>
         </x-slot:actions>
     </x-page-header>
 
@@ -19,30 +21,36 @@
             label="Total Event"
             :value="$totalEvents.' Event'"
             :hint="$activeEventsCount.' Event aktif / terjadwal'"
+            icon="event"
         />
 
         <x-stat-card
             label="Total Pendapatan"
             :value="'Rp '.number_format($totalRevenue, 0, ',', '.')"
             hint="Total tercatat seluruh event"
+            icon="payments"
+            highlight
         />
 
         <x-stat-card
             label="Jumlah Karyawan"
             :value="$totalEmployees.' Orang'"
             :hint="$activeEmployeesCount.' Aktif / '.$inactiveEmployeesCount.' Nonaktif'"
+            icon="groups"
         />
 
         <x-stat-card
             label="Jumlah Barang"
             :value="$totalInventoryItems.' Jenis / '.number_format($totalInventoryUnits, 0, ',', '.').' Unit'"
             hint="Inventaris logistik lengkap"
+            icon="inventory_2"
         />
 
         <x-stat-card
             label="Total Upah Tercatat"
             :value="'Rp '.number_format($totalWagesPaid, 0, ',', '.')"
             hint="Akumulasi upah karyawan"
+            icon="account_balance_wallet"
         />
 
         <x-stat-card
@@ -50,16 +58,17 @@
             :value="$borrowedCount.' Dipinjam / '.$returnedCount.' Kembali'"
             :hint="$problemBorrowingsCount.' laporan selisih / bermasalah'"
             :hint-variant="$problemBorrowingsCount > 0 ? 'warning' : 'muted'"
+            icon="swap_horiz"
         />
     </div>
 
     {{-- Grafik Penjualan: Tren Operasional Harian --}}
-    <div class="js-card js-stack">
-        <div class="js-row-between">
-            <div>
-                <h3 class="js-section-title">Tren Operasional Harian</h3>
-                <p class="js-section-subtitle">Komparasi pendapatan harian seluruh event</p>
-            </div>
+    <x-section-card
+        title="Tren Operasional Harian"
+        subtitle="Komparasi pendapatan harian seluruh event"
+        icon="bar_chart"
+    >
+        <x-slot:headerRight>
             <form method="GET" action="{{ route('dashboard') }}" class="js-form-inline">
                 <label for="admin-period" class="js-label">Periode:</label>
                 <select
@@ -73,7 +82,7 @@
                     <option value="7" @selected($period === '7')>7 Hari Terakhir</option>
                 </select>
             </form>
-        </div>
+        </x-slot:headerRight>
 
         <div class="js-chart-box">
             @if (! $salesChart['has_data'])
@@ -104,27 +113,30 @@
                 @endforeach
             </div>
         </div>
-    </div>
+    </x-section-card>
 
     {{-- Ringkasan Aktivitas Operasional --}}
-    <div class="js-card js-stack">
-        <h3 class="js-section-title">Ringkasan Aktivitas Operasional</h3>
-
+    <x-section-card
+        title="Ringkasan Aktivitas Operasional"
+        subtitle="Status konfirmasi logistik dan akses akun"
+        icon="checklist"
+        icon-variant="secondary"
+    >
         <div class="js-grid js-grid-3">
             <div class="js-subcard">
                 <p class="js-stat-label">Verifikasi Konfirmasi:</p>
-                <p class="js-font-bold js-mt-1">{{ $borrowedCount }} Peminjaman Berjalan</p>
+                <p class="js-font-bold js-mt-1 js-mb-0">{{ $borrowedCount }} Peminjaman Berjalan</p>
             </div>
 
             <div class="js-subcard">
                 <p class="js-stat-label">Pemeriksaan Pengembalian:</p>
-                <p class="js-font-bold js-mt-1">{{ $problemBorrowingsCount }} Menunggu Pengecekan Admin</p>
+                <p class="js-font-bold js-mt-1 js-mb-0">{{ $problemBorrowingsCount }} Menunggu Pengecekan Admin</p>
             </div>
 
             <div class="js-subcard">
                 <p class="js-stat-label">Kelola Akun &amp; Akses:</p>
-                <p class="js-font-bold js-mt-1">{{ $totalUsers }} Akun Terdaftar ({{ $activeUsersCount }} Aktif)</p>
+                <p class="js-font-bold js-mt-1 js-mb-0">{{ $totalUsers }} Akun Terdaftar ({{ $activeUsersCount }} Aktif)</p>
             </div>
         </div>
-    </div>
+    </x-section-card>
 @endsection
