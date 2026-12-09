@@ -63,6 +63,11 @@
             icon="point_of_sale"
             icon-variant="secondary"
         >
+            <x-slot:headerRight>
+                <x-button variant="secondary" size="sm" icon="arrow_forward" :href="route('sales.index', ['event_id' => $event->id])">
+                    Lihat Rincian
+                </x-button>
+            </x-slot:headerRight>
             <div class="js-divider-list">
                 <div class="js-divider-row">
                     <span class="js-text-muted">Total Transaksi:</span>

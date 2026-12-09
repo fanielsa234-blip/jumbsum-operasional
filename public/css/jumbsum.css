@@ -1093,6 +1093,13 @@ a:hover {
     background-color: var(--surface-low);
 }
 
+.js-table tfoot td {
+    padding: 14px 20px;
+    background-color: var(--surface-low);
+    border-top: 1px solid var(--surface-high);
+    color: var(--text);
+}
+
 .js-person-cell {
     display: flex;
     align-items: center;
@@ -1349,6 +1356,37 @@ a:hover {
 .js-event-item:hover {
     background-color: var(--surface-container);
     color: var(--text);
+}
+
+/* ---------- Dynamic Sale Rows (Mobile-First Responsive) ---------- */
+
+.js-sale-row {
+    background-color: var(--surface-low);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    align-items: end;
+}
+
+.js-sale-readonly {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    min-height: 41px;
+    display: flex;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .js-sale-row {
+        grid-template-columns: minmax(200px, 2fr) minmax(120px, 1fr) minmax(95px, 0.8fr) minmax(130px, 1fr) auto;
+        gap: 12px;
+    }
 }
 
 /* ---------- Utilities ---------- */

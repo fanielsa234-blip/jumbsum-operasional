@@ -6,6 +6,7 @@ use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SalesController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -34,12 +35,21 @@ Route::middleware(['auth', 'role:owner,admin'])->group(function (): void {
     Route::put('/events/{event}', [EventController::class, 'update'])->name('events.update');
     Route::patch('/events/{event}', [EventController::class, 'update']);
     Route::delete('/events/{event}', [EventController::class, 'destroy'])->name('events.destroy');
+
+    Route::get('/sales/{sale}/edit', [SalesController::class, 'edit'])->name('sales.edit');
+    Route::put('/sales/{sale}', [SalesController::class, 'update'])->name('sales.update');
+    Route::patch('/sales/{sale}', [SalesController::class, 'update']);
+    Route::delete('/sales/{sale}', [SalesController::class, 'destroy'])->name('sales.destroy');
 });
 
 Route::middleware(['auth', 'role:owner,admin,karyawan'])->group(function (): void {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/events', [EventController::class, 'index'])->name('events.index');
     Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
+    Route::get('/sales', [SalesController::class, 'index'])->name('sales.index');
+    Route::get('/sales/create', [SalesController::class, 'create'])->name('sales.create');
+    Route::post('/sales', [SalesController::class, 'store'])->name('sales.store');
+    Route::get('/sales/{sale}', [SalesController::class, 'show'])->name('sales.show');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
