@@ -930,6 +930,43 @@ a:hover {
     font-size: 13px;
 }
 
+.js-check-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-low);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.js-check-card:hover {
+    background-color: var(--surface-container);
+}
+
+.js-check-card:has(input:checked) {
+    background-color: var(--primary-soft);
+    border-color: var(--primary-container);
+}
+
+.js-check-card-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.js-check-card input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary-container);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
 /* ---------- Badges & Alerts ---------- */
 
 .js-badge {
@@ -1305,11 +1342,13 @@ a:hover {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    color: var(--text);
     transition: background-color 0.15s ease;
 }
 
 .js-event-item:hover {
     background-color: var(--surface-container);
+    color: var(--text);
 }
 
 /* ---------- Utilities ---------- */
@@ -1322,6 +1361,7 @@ a:hover {
 .js-font-bold { font-weight: 700; }
 .js-min-w-0 { min-width: 0; }
 .js-m-0 { margin: 0; }
+.js-block { display: block; }
 .js-p-card { padding: 20px; }
 .js-mt-1 { margin-top: 4px; }
 .js-mt-2 { margin-top: 8px; }

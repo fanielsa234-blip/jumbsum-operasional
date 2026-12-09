@@ -108,10 +108,15 @@
             subtitle="Jadwal event terbaru"
             icon="calendar_month"
             icon-variant="secondary"
-            pill="Terbaru"
         >
+            <x-slot:headerRight>
+                <x-button variant="secondary" size="sm" icon="arrow_forward" :href="route('events.index')">
+                    Kelola Event
+                </x-button>
+            </x-slot:headerRight>
+
             @forelse ($recentEvents as $event)
-                <div class="js-event-item">
+                <a href="{{ route('events.show', $event) }}" class="js-event-item">
                     <div class="js-min-w-0">
                         <p class="js-font-bold js-m-0">{{ $event->event_name }}</p>
                         <p class="js-field-help js-mt-1">
@@ -119,7 +124,7 @@
                         </p>
                     </div>
                     <x-badge variant="neutral">{{ ucfirst($event->status) }}</x-badge>
-                </div>
+                </a>
             @empty
                 <x-empty-state icon="event_busy" title="Belum ada data event yang terdaftar." />
             @endforelse

@@ -52,34 +52,23 @@
                     <x-button
                         variant="primary"
                         icon="arrow_forward"
-                        onclick="document.getElementById('karyawan-event-detail').classList.toggle('js-hidden')"
+                        :href="route('events.show', $primaryEvent)"
                     >
                         Lihat Detail Event
                     </x-button>
                 </div>
             </div>
 
-            <div id="karyawan-event-detail" class="js-hidden js-stack js-collapse-panel">
-                @if ($primaryEvent->description)
-                    <p class="js-field-help">
-                        <span class="js-font-bold">Deskripsi:</span> {{ $primaryEvent->description }}
-                    </p>
-                @endif
-
-                @if ($assignedEvents->count() > 1)
-                    <div class="js-stack">
-                        <p class="js-label">Semua Event yang Ditugaskan ({{ $assignedEvents->count() }}):</p>
-                        <div class="js-grid js-grid-2">
-                            @foreach ($assignedEvents as $event)
-                                <div class="js-subcard">
-                                    <p class="js-font-bold js-m-0">{{ $event->event_name }}</p>
-                                    <p class="js-field-help js-mt-1">{{ $event->formattedDateRange() }} &bull; {{ $event->location }}</p>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-            </div>
+            @if ($assignedEvents->count() > 1)
+                <div class="js-collapse-panel js-row-between">
+                    <span class="js-field-help">
+                        Anda memiliki {{ $assignedEvents->count() }} event yang ditugaskan.
+                    </span>
+                    <x-button variant="secondary" size="sm" icon="event" :href="route('events.index')">
+                        Lihat Semua Event Saya
+                    </x-button>
+                </div>
+            @endif
         @else
             <x-empty-state
                 icon="event_busy"
